@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: sentinel-ops-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: oregon
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false          # set manually in Render dashboard
+      - key: NIM_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: LLM_MODEL
+        value: meta/llama-3.2-3b-instruct
+      - key: REDIS_URL
+        sync: false          # set to Upstash Redis URL
+      - key: QDRANT_URL
+        sync: false          # set to Qdrant Cloud URL
+      - key: SYNTHETIC_METRICS
+        value: "true"
+      - key: DEBUG
+        value: "false"
+      - key: ENVIRONMENT
+        value: production
+      - key: ANOMALY_CONTAMINATION
+        value: "0.05"
+      - key: ANOMALY_WINDOW_SIZE
+        value: "100"
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+    healthCheckPath: /health
+    autoDeploy: true

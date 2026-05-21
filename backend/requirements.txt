@@ -1,0 +1,33 @@
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+websockets==13.1
+python-dotenv==1.0.1
+pydantic==2.9.2
+pydantic-settings==2.6.1
+
+# ML
+scikit-learn==1.5.2
+numpy==1.26.4
+pandas==2.2.3
+
+# Redis
+redis==5.1.1
+
+# Vector DB
+qdrant-client==1.12.0
+sentence-transformers==3.3.0
+
+# LLM
+google-generativeai==0.8.3
+httpx==0.27.2
+
+# Async
+asyncio-redis==0.16.0
+aiohttp==3.11.7
+
+# Monitoring
+prometheus-client==0.21.0
+
+# Utils
+python-json-logger==2.0.7
+structlog==24.4.0
